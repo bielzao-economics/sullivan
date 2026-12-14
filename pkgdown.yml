@@ -1,0 +1,9 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  introducao_sullivan: introducao_sullivan.html
+last_built: 2026-12-14T20:19Z
+urls:
+  reference: https://bielzao-economics.github.io/sullivan/reference
+  article: https://bielzao-economics.github.io/sullivan/articles
