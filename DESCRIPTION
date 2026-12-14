@@ -1,5 +1,5 @@
 Package: sullivan
-Title: Sullivan Method for Health Expectancy Estimation
+Title: Health Expectancy Estimation with the Sullivan Method
 Version: 0.1.0
 Authors@R: c(
     person("Gabriel", "Alves da Costa", , "gabrielalves.economics@gmail.com", role = c("aut", "cre")),
