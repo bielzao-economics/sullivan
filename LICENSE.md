@@ -1,6 +1,6 @@
 # MIT License
 
-Copyright (c) 2026 Gabriel Alves e Luciana Correia Alves
+Copyright (c) 2026 Gabriel Alves da Costa e Luciana Correia Alves
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

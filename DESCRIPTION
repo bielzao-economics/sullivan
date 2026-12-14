@@ -1,12 +1,25 @@
 Package: sullivan
-Title: What the Package Does (One Line, Title Case)
-Version: 0.0.0.9000
-Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+Title: Sullivan Method for Health Expectancy Estimation
+Version: 0.1.0
+Authors@R: c(
+    person("Gabriel", "Alves da Costa", , "gabrielalves.economics@gmail.com", role = c("aut", "cre")),
+    person("Luciana", "Correia Alves", , "lcalves@unicamp.br", role = "aut")
+  )
+Description: Implements the method proposed by Sullivan (1971)
+    <doi:10.2307/4594169> to decompose total life expectancy into years
+    lived with and without a health condition, such as disability or
+    disease. Combines period life tables with age-specific prevalence to
+    estimate health expectancy.
 License: MIT + file LICENSE
+URL: https://github.com/bielzao-economics/sullivan,
+    https://bielzao-economics.github.io/sullivan/
+BugReports: https://github.com/bielzao-economics/sullivan/issues
+Suggests:
+    knitr,
+    rmarkdown
+VignetteBuilder: 
+    knitr
 Encoding: UTF-8
+Language: pt-BR
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
-URL: https://github.com/bielzao-economics/sullivan
-BugReports: https://github.com/bielzao-economics/sullivan/issues

@@ -22,11 +22,12 @@ comprimento que \code{pop}.}
 \value{
 Um data frame com as colunas originais de \code{lt} mais:
 \item{populacao_referencia}{População por idade}
-\item{casos_doenca}{Número de casos por idade}
+\item{casos_evento}{Número de casos por idade}
 \item{prevalencia}{Proporção de casos (evento/pop)}
 \item{Lx_livre}{Pessoas-anos vividos sem a condição}
 \item{Tx_livre}{Total de pessoas-anos livres a partir da idade x}
 \item{e_livre}{Expectativa de vida livre da condição}
+\item{e_com}{Expectativa de vida com a condição (\code{ex - e_livre})}
 \item{e_livre_perc}{Percentual da expectativa de vida total que é livre}
 }
 \description{
@@ -74,4 +75,8 @@ evento_exemplo <- c(0,6773,9905,10118,2864,
 
 resultado <- sullivan(lt_exemplo, pop_exemplo, evento_exemplo)
 head(resultado)
+}
+\references{
+Sullivan, D. F. (1971). A single index of mortality and morbidity.
+\emph{HSMHA Health Reports}, 86(4), 347-354. \doi{10.2307/4594169}
 }

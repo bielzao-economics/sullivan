@@ -16,12 +16,17 @@
 #'
 #' @return Um data frame com as colunas originais de \code{lt} mais:
 #'   \item{populacao_referencia}{População por idade}
-#'   \item{casos_doenca}{Número de casos por idade}
+#'   \item{casos_evento}{Número de casos por idade}
 #'   \item{prevalencia}{Proporção de casos (evento/pop)}
 #'   \item{Lx_livre}{Pessoas-anos vividos sem a condição}
 #'   \item{Tx_livre}{Total de pessoas-anos livres a partir da idade x}
 #'   \item{e_livre}{Expectativa de vida livre da condição}
+#'   \item{e_com}{Expectativa de vida com a condição (\code{ex - e_livre})}
 #'   \item{e_livre_perc}{Percentual da expectativa de vida total que é livre}
+#'
+#' @references
+#' Sullivan, D. F. (1971). A single index of mortality and morbidity.
+#' *HSMHA Health Reports*, 86(4), 347-354. \doi{10.2307/4594169}
 #'
 #' @export
 #'
@@ -70,28 +75,28 @@ sullivan <- function(lt, pop, evento){
 
   ##### Verificacao Inicial ####
 
-  ## Verifica se o a tabua de vida é um dataframe
+  ## Verifica se a tabua de vida é um dataframe
   if (!is.data.frame(lt)) {
-    stop("'lt' deve ser um data frame")
+    stop("'lt' deve ser um data frame", call. = FALSE)
   }
 
   ## Verifica se pop é numérico
   if (!is.numeric(pop)) {
-    stop("'pop' deve ser um vetor numerico")
+    stop("'pop' deve ser um vetor numerico", call. = FALSE)
   }
 
   ## Verifica se evento é numérico
   if (!is.numeric(evento)) {
-    stop("'evento' deve ser um vetor numerico")
+    stop("'evento' deve ser um vetor numerico", call. = FALSE)
   }
 
   ## Verifica compatibilidade de tamanhos
   if (length(pop) != nrow(lt)) {
-    stop("'pop' deve ter o mesmo comprimento que o numero de linhas de 'lt'")
+    stop("'pop' deve ter o mesmo comprimento que o numero de linhas de 'lt'", call. = FALSE)
   }
 
   if (length(evento) != nrow(lt)) {
-    stop("'evento' deve ter o mesmo comprimento que o numero de linhas de 'lt'")
+    stop("'evento' deve ter o mesmo comprimento que o numero de linhas de 'lt'", call. = FALSE)
   }
 
   ##### Verificacao Colunas ####
@@ -105,26 +110,54 @@ sullivan <- function(lt, pop, evento){
       )
     stop(
       "Colunas faltantes na tabua de vida: ",
-      paste(colunas_faltantes, collapse = ", ")
+      paste(colunas_faltantes, collapse = ", "),
+      call. = FALSE
     )
+  }
+
+  if (!all(vapply(lt[colunas_necessarias], is.numeric, logical(1)))) {
+    stop("As colunas 'nLx', 'lx' e 'ex' devem ser numericas", call. = FALSE)
+  }
+
+  if (any(lt$lx <= 0, na.rm = TRUE)) {
+    stop("A coluna 'lx' deve conter apenas valores positivos", call. = FALSE)
+  }
+
+  ##### Verificacao dos valores ####
+
+  if (anyNA(pop) || anyNA(evento)) {
+    stop("'pop' e 'evento' nao podem conter NA", call. = FALSE)
+  }
+
+  if (any(pop <= 0)) {
+    stop("'pop' deve conter apenas valores positivos", call. = FALSE)
+  }
+
+  if (any(evento < 0) || any(evento > pop)) {
+    stop("'evento' deve estar entre 0 e 'pop' em cada idade", call. = FALSE)
   }
 
   ##### Calculo do metodo ####
 
   df <- lt
 
-  ## Calcula a prevalencia (proporcaoo de casos)
-  df$prevalencia <- evento/pop
+  ## Acrescentando colunas de entrada ao dataframe
+  df$populacao_referencia <- pop
+  df$casos_evento <- evento
+
+  ## Calcula a prevalencia (proporcao de casos)
+  df$prevalencia <- evento / pop
 
   ## Metricas livres da doenca
   df$Lx_livre <- df$nLx * (1 - df$prevalencia)
   df$Tx_livre <- rev(cumsum(rev(df$Lx_livre)))
   df$e_livre <- df$Tx_livre / df$lx
-  df$e_livre_perc <- 100 * (df$e_livre / df$ex)
 
-  ## Acrescentando colunas ao dataframe
-  df$populacao_referencia <- pop
-  df$casos_evento <- evento
+  ## Metricas com a doenca
+  df$e_com <- df$ex - df$e_livre
+
+  ## Percentual livre
+  df$e_livre_perc <- 100 * (df$e_livre / df$ex)
 
   # Retornar o dataframe modificado
   return(df)
